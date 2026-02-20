@@ -1,0 +1,17 @@
+<h1>Pedido #{{ pedido.id }}</h1>
+<p>Estado: {{ pedido.estado }}</p>
+<p>Total: {{ pedido.total }}€</p>
+
+<h2>Líneas</h2>
+{% for linea in lineas %}
+<p>{{ linea.producto.nombre }} x{{ linea.cantidad }} = {{ linea.subtotal }}€</p>
+{% empty %}
+<p>No hay líneas aún.</p>
+{% endfor %}
+
+<h2>Añadir producto</h2>
+<form method="post" action="/pedidos/{{ pedido.id }}/linea/add/">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Añadir</button>
+</form>

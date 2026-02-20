@@ -1,0 +1,5 @@
+<h1>Proveedores</h1>
+
+{% for proveedor in page_obj %}
+    <p>{{ proveedor.nombre }} - {{ proveedor.cif }}</p>
+{% endfor %}

@@ -1,0 +1,82 @@
+﻿<h1>Estadisticas</h1>
+
+<p>Total de productos: {{ total_productos }}</p>
+<p>Stock total: {{ stock_total }}</p>
+<p>Valor de inventario: {{ valor_inventario }} EUR</p>
+<p>Pedidos totales: {{ pedidos_totales }}</p>
+<p>Ingresos totales: {{ ingresos_totales }} EUR</p>
+
+<canvas id="chartResumen" width="400" height="200"></canvas>
+<canvas id="chartCategorias" width="400" height="200"></canvas>
+<canvas id="chartEstados" width="400" height="200"></canvas>
+<canvas id="chartStock" width="400" height="200"></canvas>
+<canvas id="chartIngresos" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const resumenCtx = document.getElementById('chartResumen');
+new Chart(resumenCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Productos', 'Stock', 'Pedidos'],
+        datasets: [{
+            label: 'Totales generales',
+            data: [{{ total_productos }}, {{ stock_total }}, {{ pedidos_totales }}],
+            backgroundColor: ['#2a9d8f', '#e9c46a', '#f4a261']
+        }]
+    }
+});
+
+const categoriasCtx = document.getElementById('chartCategorias');
+new Chart(categoriasCtx, {
+    type: 'pie',
+    data: {
+        labels: {{ categoria_labels|safe }},
+        datasets: [{
+            label: 'Productos por categoria',
+            data: {{ categoria_values|safe }},
+            backgroundColor: ['#264653', '#2a9d8f', '#e9c46a', '#f4a261', '#e76f51', '#8ab17d']
+        }]
+    }
+});
+
+const estadosCtx = document.getElementById('chartEstados');
+new Chart(estadosCtx, {
+    type: 'doughnut',
+    data: {
+        labels: {{ estado_labels|safe }},
+        datasets: [{
+            label: 'Pedidos por estado',
+            data: {{ estado_values|safe }},
+            backgroundColor: ['#6d597a', '#b56576', '#e56b6f', '#355070']
+        }]
+    }
+});
+
+const stockCtx = document.getElementById('chartStock');
+new Chart(stockCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Stock total'],
+        datasets: [{
+            label: 'Unidades',
+            data: [{{ stock_total }}],
+            backgroundColor: ['#219ebc']
+        }]
+    }
+});
+
+const ingresosCtx = document.getElementById('chartIngresos');
+new Chart(ingresosCtx, {
+    type: 'line',
+    data: {
+        labels: ['Ingresos'],
+        datasets: [{
+            label: 'Euros',
+            data: [{{ ingresos_totales }}],
+            borderColor: '#ffb703',
+            backgroundColor: '#ffb703'
+        }]
+    }
+});
+</script>

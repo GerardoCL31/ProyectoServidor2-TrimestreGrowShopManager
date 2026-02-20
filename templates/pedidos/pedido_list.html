@@ -1,0 +1,22 @@
+<h1>Mis pedidos</h1>
+
+<a href="/pedidos/nuevo/">Nuevo pedido</a>
+
+{% for pedido in page_obj %}
+<p>
+    <a href="/pedidos/{{ pedido.id }}/">Pedido #{{ pedido.id }}</a>
+    - {{ pedido.estado }} - Total: {{ pedido.total }}€
+</p>
+{% empty %}
+<p>No tienes pedidos.</p>
+{% endfor %}
+
+<div>
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+    {% endif %}
+    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+    {% endif %}
+</div>

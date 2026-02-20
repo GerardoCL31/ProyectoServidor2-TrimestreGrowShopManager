@@ -1,0 +1,18 @@
+<h1>Productos</h1>
+
+{% for producto in page_obj %}
+    <p>{{ producto.nombre }} - {{ producto.precio }}€ - Stock: {{ producto.stock }}</p>
+{% endfor %}
+
+<div>
+    {% if page_obj.has_previous %}
+        <a href="?page=1">Primera</a>
+        <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+    {% endif %}
+
+    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+    {% endif %}
+</div>

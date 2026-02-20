@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GrowShop Manager</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+        .container {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .box {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            margin-top: 0;
+        }
+        .actions a {
+            display: inline-block;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #222;
+            background: #fafafa;
+        }
+        ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .small {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h1>GrowShop Manager</h1>
+            <p class="small">Panel principal con enlaces rapidos.</p>
+
+            <div class="actions">
+                {% if user.is_authenticated %}
+                    <span class="small">Usuario: {{ user.username }}</span>
+                    <a href="{% url 'logout' %}">Cerrar sesion</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Iniciar sesion</a>
+                    <a href="{% url 'signup' %}">Crear cuenta</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="box">
+            <h2>Accesos</h2>
+            <ul>
+                <li><a href="{% url 'producto_list' %}">Productos</a></li>
+                <li><a href="{% url 'producto_create' %}">Nuevo producto</a></li>
+                <li><a href="{% url 'proveedor_list' %}">Proveedores</a></li>
+                <li><a href="{% url 'proveedor_create' %}">Nuevo proveedor</a></li>
+                <li><a href="{% url 'pedido_list' %}">Mis pedidos</a></li>
+                <li><a href="{% url 'pedido_create' %}">Nuevo pedido</a></li>
+                <li><a href="{% url 'estadisticas' %}">Estadisticas</a></li>
+                <li><a href="/admin/">Admin Django</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
